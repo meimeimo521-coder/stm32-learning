@@ -1,0 +1,40 @@
+# Keil5 MDK 编译输出与临时目录
+Objects/
+Listings/
+DebugConfig/
+
+# Keil5 编译产物与中间文件
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.bin
+*.elf
+*.lnp
+*.map
+*.lst
+*.htm
+*.dep
+*.iex
+*.__i
+*._ia
+*.scvd
+*.bak
+*.ddk
+*.edk
+*.mpf
+*.mpj
+*.omf
+*.plg
+*.rpt
+*.tmp
+JLinkLog.txt
+
+# Keil5 本机用户界面布局文件（保留 .uvprojx 和 .uvoptx）
+*.uvguix.*
+
+# 日志与系统临时文件
+*.log
+.DS_Store
+Thumbs.db

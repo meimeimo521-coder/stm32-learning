@@ -52,3 +52,12 @@ JLinkSettings.ini
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 本地备份目录与非代码大文件（避免误传讲义、压缩包、安装包）
+*_备份_*/
+*.pdf
+*.zip
+*.rar
+*.7z
+*.exe
+*.msi

@@ -9,7 +9,7 @@ description: >-
 
 # Keil5 命令行自动编译检查
 
-本技能用于调用本机 Keil5（`D:\keil5\UV4\UV4.exe`）静默编译工作区中的 STM32 工程，自动输出编译日志并在完成后清理临时日志文件。
+本技能用于调用本机安装的 Keil5（自动探测 `UV4.exe` 位置）静默编译工作区中的 STM32 工程，自动输出编译日志并在完成后清理临时日志文件。
 
 ## 使用方法
 
@@ -21,11 +21,14 @@ powershell -ExecutionPolicy Bypass -File .agents\skills\keil-build\scripts\keil_
 
 # 全量重编（修改了头文件宏定义或怀疑缓存问题时使用）
 powershell -ExecutionPolicy Bypass -File .agents\skills\keil-build\scripts\keil_build.ps1 -ProjectPath "4-2 旋转编码器" -Rebuild
+
+# 手动指定 UV4.exe 路径（当自动探测未命中非常规安装目录时）
+powershell -ExecutionPolicy Bypass -File .agents\skills\keil-build\scripts\keil_build.ps1 -ProjectPath "4-2 旋转编码器" -Uv4Path "<Keil5安装目录>\UV4\UV4.exe"
 ```
 
 ## 重要注意事项
 
-1. **执行模式**：Keil5 安装在工作区外部（`D:\keil5\UV4\` 和 `D:\keil5\ARM\ARMCC\`），在沙盒内会被拦截子进程调用（`CreateProcess failed`）。调用此脚本时应使用 `BypassSandbox: true`。
+1. **执行模式**：Keil5 工具链通常安装在工作区外部，在沙盒内可能被拦截子进程调用（`CreateProcess failed`）。调用此脚本时应使用 `BypassSandbox: true`。脚本会按 `-Uv4Path` 参数、`KEIL_UV4_PATH` 环境变量、系统 `PATH`、Windows 注册表及常见安装目录顺序自动定位 `UV4.exe`。
 2. **退出码判定**：
    - `0`：编译通过，0 Error、0 Warning。
    - `1`：编译通过，但有 Warning，应检查并尽量消除警告。

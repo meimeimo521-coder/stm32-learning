@@ -2,6 +2,8 @@
 Objects/
 Listings/
 DebugConfig/
+Listing/
+Obj/
 
 # Keil5 编译产物与中间文件
 *.o
@@ -15,11 +17,15 @@ DebugConfig/
 *.map
 *.lst
 *.htm
+*.build_log.htm
 *.dep
 *.iex
 *.__i
 *._ia
 *.scvd
+*.tra
+*.sfr
+*.fed
 *.bak
 *.ddk
 *.edk
@@ -29,12 +35,20 @@ DebugConfig/
 *.plg
 *.rpt
 *.tmp
+
+# 调试器日志与临时配置
 JLinkLog.txt
+JLinkSettings.ini
+*.jlink
 
 # Keil5 本机用户界面布局文件（保留 .uvprojx 和 .uvoptx）
 *.uvguix.*
+*.uvgui.*
 
-# 日志与系统临时文件
+# 编辑器、日志与系统临时文件
+.vscode/
+.idea/
 *.log
 .DS_Store
 Thumbs.db
+desktop.ini

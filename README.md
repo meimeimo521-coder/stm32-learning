@@ -1,6 +1,6 @@
 # STM32F103C8T6 标准库学习工程合集
 
-本仓库记录基于 **STM32F103C8T6 蓝色最小系统板（Blue Pill）** 与 **STM32 标准外设库（StdPeriph V3.5）** 的 Keil5 MDK 学习实验工程，涵盖 GPIO、按键消抖、外部中断、ADC 光敏采集、SPI TFT 彩屏驱动、PWM 输出、输入捕获测频及硬件编码器测速等核心外设模块。
+本仓库记录基于 **STM32F103C8T6 蓝色最小系统板（Blue Pill）** 与 **STM32 标准外设库（StdPeriph V3.5）** 的 Keil5 MDK 学习实验工程，涵盖 GPIO、按键消抖、外部中断、ADC 单/多通道采集、DMA 数据转运、SPI TFT 彩屏驱动、PWM 输出、输入捕获测频及硬件编码器测速等核心外设模块。
 
 ---
 
@@ -34,14 +34,17 @@
 | `6-3 PWM驱动LED呼吸灯` | 输出占空比 `0%~100%` 平滑变化的 PWM 波驱动 LED 呼吸渐变 | `TIM2_CH1` PWM1 模式（复用推挽输出） | LED 正极接 `PA0`（串联限流电阻）到 `GND`<br>可选 I2C OLED：`SCL→PB8`, `SDA→PB9` |
 | `6-6 输入捕获模式测频率` | `TIM2_CH1` 输出 1000 Hz、50% 占空比方波，`TIM3_CH1` 测周法输入捕获计算频率写入全局变量 `Freq` | `TIM2` PWM 输出 + `TIM3` 输入捕获（Watch 观察 `Freq`） | 用杜邦线直接短接 `PA0 ↔ PA6` |
 | `6-8 编码器接口测速` | `TIM3` 硬件编码器接口四倍频计数 + `TIM2` 1 秒定时中断测速，无屏使用 Keil5 Watch 1 观察实时计数值与速度 | `TIM3` 编码器模式（`TI12`）+ `TIM2` 更新中断 | 编码器 A/B 相：`PA6`、`PA7`<br>（若正反转符号相反，对调 `PA6`/`PA7` 接线） |
+| `7-1 AD单通道` | 单通道 ADC 采集并线性换算电压，无屏使用 Keil5 Watch 1 观察 `ADValue`（`0~4095`）与 `Voltage`（`0~3.3V`） | `ADC1` 单次非扫描模式（软件触发） | 模拟输入：`PA0`（`0~3.3V`，可接光敏 AO / 电位器，严禁接 `5V`） |
+| `8-1 DMA数据转运` | 将源数组 `DataA[4]` 经 DMA 自动搬运至 `DataB[4]`（1 秒间隔观察），无屏 Watch 1 观察 `DataA`、`DataB`、`TransferCount` | `DMA1_Channel1` 存储器到存储器（M2M 正常模式） | 无需外接硬件，仅连接 ST-Link 进 Keil5 Debug 观察 |
+| `8-2 DMA+AD多通道` | 4 路模拟量连续扫描并由 DMA 自动循环搬运至 `AD_Value[4]`，主循环同步换算 `AD_Voltage[4]`，无屏 Watch 1 实时观测 | `ADC1` 连续扫描模式 + `DMA1_Channel1` 循环模式 | 4 路模拟输入：`PA0`~`PA3`（`0~3.3V`，可接光敏/电位器，或用杜邦线接 `GND`/`3.3V` 验证） |
 
 ---
 
 ## 三、编译与 Keil5 无屏调试（Watch 1）指南
 
 1. **打开与编译**：双击对应工程目录中的 `Project.uvprojx`（或 `project.uvprojx`），点击 **Rebuild（F7）** 编译，然后通过 ST-Link 下载到开发板。
-2. **Keil5 Debug（Watch 1）实时观测变量**（适用于 `4-2`、`6-6`、`6-8` 等带全局观测变量的工程）：
-   - 按 **`Ctrl+F5`** 进入 Debug 模式，打开 **`Watch 1`** 窗口，添加全局变量（例如 `6-8` 工程中的 `Speed`、`Encoder_CNT`、`Timer_Tick`）。
+2. **Keil5 Debug（Watch 1）实时观测变量**（适用于 `4-2`、`6-6`、`6-8`、`7-1`、`8-1`、`8-2` 等无 OLED 工程）：
+   - 按 **`Ctrl+F5`** 进入 Debug 模式，打开 **`Watch 1`** 窗口，添加对应工程的全局变量（如 `6-8` 的 `Speed`/`Encoder_CNT`/`Timer_Tick`、`7-1` 的 `ADValue`/`Voltage`、`8-1` 的 `DataA`/`DataB`/`TransferCount`、`8-2` 的 `AD_Value`/`AD_Voltage`）。
    - 按 **`F5`** 全速运行，并在菜单栏勾选 **`View -> Periodic Window Update`** 开启变量实时刷新。
    - 对有符号变量（如 `Speed`、`Encoder_CNT`），在 Watch 1 窗口右键 **取消勾选 `Hexadecimal Display`**，以带符号十进制查看正负数值。
 
